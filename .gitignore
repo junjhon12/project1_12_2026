@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build & Framework Outputs
+dist/
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# Environment Variables (allow .env.example only)
+.env
+.env.*
+!.env.example
+
+# Local Private & AI Staging Folders
+private/
+ai-upload/
+
+# Logs & OS Artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
