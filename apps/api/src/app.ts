@@ -4,12 +4,17 @@ import express, { type Express } from "express";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import { pinoHttp } from "pino-http";
+import swaggerUi from "swagger-ui-express";
 import { env } from "./config/env.js";
+import { openApiSpec } from "./docs/openapi.js";
+import { asyncHandler } from "./lib/asyncHandler.js";
 import { logger } from "./lib/logger.js";
 import { prisma } from "./lib/prisma.js";
 import { sendError, sendSuccess } from "./lib/response.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { handleStripeWebhookEvent } from "./modules/orders/orders.service.js";
+import { ordersRouter } from "./modules/orders/orders.routes.js";
 import { productsRouter } from "./modules/products/products.routes.js";
 import { vendorsRouter } from "./modules/vendors/vendors.routes.js";
 
@@ -36,7 +41,22 @@ export function createApp(): Express {
   app.use(pinoHttp({ logger }));
   app.use(cookieParser());
 
-  // Note: Stripe webhook route (express.raw) will be mounted here before express.json() in the orders milestone.
+  // Stripe webhook requires raw body bytes for signature verification before express.json().
+  app.post(
+    "/api/v1/orders/webhooks/stripe",
+    express.raw({ type: "application/json" }),
+    asyncHandler(async (req, res) => {
+      const signatureHeader = req.headers["stripe-signature"];
+      const signature =
+        typeof signatureHeader === "string" ? signatureHeader : undefined;
+      const rawBody = Buffer.isBuffer(req.body)
+        ? req.body
+        : Buffer.from(JSON.stringify(req.body ?? ""));
+      const result = await handleStripeWebhookEvent(rawBody, signature);
+      sendSuccess(res, result);
+    })
+  );
+
   app.use(express.json({ limit: "1mb" }));
 
   const apiLimiter = rateLimit({
@@ -56,6 +76,11 @@ export function createApp(): Express {
 
   app.use("/api", apiLimiter);
 
+  app.get("/api-docs.json", (_req, res) => {
+    res.json(openApiSpec);
+  });
+  app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
+
   app.get("/health", async (_req, res) => {
     try {
       await prisma.$queryRaw`SELECT 1`;
@@ -73,6 +98,8 @@ export function createApp(): Express {
   app.use("/api/v1/auth", authRouter);
   app.use("/api/v1/products", productsRouter);
   app.use("/api/v1/vendors", vendorsRouter);
+  app.use("/api/v1/orders", ordersRouter);
+
   app.use(notFoundHandler);
   app.use(errorHandler);
 
