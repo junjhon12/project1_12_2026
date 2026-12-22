@@ -19,5 +19,11 @@
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
     "pack:review": "node scripts/pack-review.mjs"
+  },
+  "allowScripts": {
+    "@prisma/client@5.22.0": true,
+    "prisma@5.22.0": true,
+    "@prisma/engines@5.22.0": true,
+    "esbuild@0.28.2": true
   }
 }
