@@ -102,3 +102,19 @@ export const UpdateFulfillmentStatusSchema = z.object({
 export type UpdateFulfillmentStatusInput = z.infer<
   typeof UpdateFulfillmentStatusSchema
 >;
+
+// --- Vendors ---
+
+export const UpdateVendorProfileSchema = z
+  .object({
+    name: z.string().trim().min(2).max(100).optional(),
+    region: z.string().trim().min(2).max(60).optional(),
+    description: z.string().trim().min(10).max(500).optional(),
+    logoUrl: z.string().trim().url().nullable().optional(),
+  })
+  .refine((data) => Object.values(data).some((v) => v !== undefined), {
+    message: "Provide at least one field to update",
+  });
+export type UpdateVendorProfileInput = z.infer<
+  typeof UpdateVendorProfileSchema
+>;

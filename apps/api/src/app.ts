@@ -10,6 +10,8 @@ import { prisma } from "./lib/prisma.js";
 import { sendError, sendSuccess } from "./lib/response.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
+import { productsRouter } from "./modules/products/products.routes.js";
+import { vendorsRouter } from "./modules/vendors/vendors.routes.js";
 
 export function createApp(): Express {
   const app = express();
@@ -69,7 +71,8 @@ export function createApp(): Express {
   });
 
   app.use("/api/v1/auth", authRouter);
-
+  app.use("/api/v1/products", productsRouter);
+  app.use("/api/v1/vendors", vendorsRouter);
   app.use(notFoundHandler);
   app.use(errorHandler);
 
