@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: provisions_dev_password
       POSTGRES_DB: pokemon_provisions
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
