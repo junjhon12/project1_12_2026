@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+  CUSTOMER
+}
+
+enum ProductCategory {
+  MEAT
+  DAIRY
+  OIL
+  SEAFOOD
+  BYPRODUCT
+}
+
+enum SourcingType {
+  REGENERATIVE
+  FARM_COLLECTED
+  RARE_CUT
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FULFILLED
+  CANCELLED
+  REFUNDED
+}
+
+enum FulfillmentStatus {
+  PENDING
+  PACKED
+  SHIPPED
+  CANCELLED
+}
+
+model Vendor {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  region      String
+  description String
+  logoUrl     String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users      User[]
+  products   Product[]
+  lots       PerishableLot[]
+  orderItems OrderItem[]
+
+  @@index([isActive])
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(CUSTOMER)
+  isDemo       Boolean  @default(false)
+  vendorId     String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  vendor Vendor? @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+  orders Order[]
+
+  @@index([vendorId, role])
+}
+
+model PokemonMetadata {
+  id          Int      @id
+  name        String   @unique
+  displayName String
+  spriteUrl   String
+  artworkUrl  String
+  types       String[]
+  fetchedAt   DateTime @default(now())
+
+  products Product[]
+}
+
+model Product {
+  id           String          @id @default(cuid())
+  vendorId     String
+  pokemonId    Int
+  slug         String
+  name         String
+  description  String
+  category     ProductCategory
+  sourcingType SourcingType
+  priceCents   Int
+  unitLabel    String
+  isActive     Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  vendor     Vendor          @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  pokemon    PokemonMetadata @relation(fields: [pokemonId], references: [id], onDelete: Restrict)
+  lots       PerishableLot[]
+  orderItems OrderItem[]
+
+  @@unique([vendorId, slug])
+  @@index([vendorId, isActive])
+  @@index([category, sourcingType, priceCents])
+  @@index([vendorId, category, priceCents])
+  @@index([pokemonId])
+}
+
+model PerishableLot {
+  id          String   @id @default(cuid())
+  productId   String
+  vendorId    String
+  lotCode     String
+  stock       Int
+  harvestedAt DateTime
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  vendor     Vendor      @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+
+  @@unique([vendorId, lotCode])
+  @@index([productId, expiresAt, stock])
+  @@index([vendorId, expiresAt])
+}
+
+model Order {
+  id                    String      @id @default(cuid())
+  customerId            String
+  status                OrderStatus @default(PENDING)
+  totalCents            Int
+  stripeSessionId       String?     @unique
+  stripePaymentIntentId String?     @unique
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  customer User        @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  items    OrderItem[]
+
+  @@index([customerId, createdAt])
+  @@index([status])
+}
+
+model OrderItem {
+  id                String            @id @default(cuid())
+  orderId           String
+  vendorId          String
+  productId         String
+  lotId             String
+  quantity          Int
+  unitPriceCents    Int
+  lineTotalCents    Int
+  fulfillmentStatus FulfillmentStatus @default(PENDING)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  order   Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  vendor  Vendor        @relation(fields: [vendorId], references: [id], onDelete: Restrict)
+  product Product       @relation(fields: [productId], references: [id], onDelete: Restrict)
+  lot     PerishableLot @relation(fields: [lotId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([vendorId, fulfillmentStatus])
+  @@index([lotId])
+}
+
+model StripeWebhookEvent {
+  id          String   @id
+  type        String
+  processedAt DateTime @default(now())
+}
