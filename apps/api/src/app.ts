@@ -1,3 +1,4 @@
+import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Express } from "express";
 import rateLimit from "express-rate-limit";
@@ -8,6 +9,7 @@ import { logger } from "./lib/logger.js";
 import { prisma } from "./lib/prisma.js";
 import { sendError, sendSuccess } from "./lib/response.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
 
 export function createApp(): Express {
   const app = express();
@@ -30,6 +32,7 @@ export function createApp(): Express {
     })
   );
   app.use(pinoHttp({ logger }));
+  app.use(cookieParser());
 
   // Note: Stripe webhook route (express.raw) will be mounted here before express.json() in the orders milestone.
   app.use(express.json({ limit: "1mb" }));
@@ -64,6 +67,8 @@ export function createApp(): Express {
       sendError(res, 503, "INTERNAL_ERROR", "Database is currently unavailable");
     }
   });
+
+  app.use("/api/v1/auth", authRouter);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

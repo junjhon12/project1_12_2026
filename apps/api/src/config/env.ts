@@ -11,7 +11,9 @@ const EnvSchema = z.object({
     .default("info"),
   CORS_ORIGIN: z.string().trim().min(1).default("http://localhost:3000"),
   DATABASE_URL: z.string().trim().min(1, "DATABASE_URL is required"),
-  JWT_SECRET: z.string().min(16).optional(),
+  JWT_SECRET: z
+    .string()
+    .min(16, "JWT_SECRET must be at least 16 characters long"),
   JWT_EXPIRES_IN: z.string().min(1).default("7d"),
   STRIPE_SECRET_KEY: z.string().min(1).optional(),
   STRIPE_WEBHOOK_SECRET: z.string().min(1).optional(),
