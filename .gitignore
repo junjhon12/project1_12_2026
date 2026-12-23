@@ -22,3 +22,4 @@ ai-upload/
 npm-debug.log*
 .DS_Store
 Thumbs.db
+apps/web/next-env.d.ts
