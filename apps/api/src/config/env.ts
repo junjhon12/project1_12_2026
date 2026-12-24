@@ -24,3 +24,15 @@ const EnvSchema = z.object({
   STRIPE_SECRET_KEY: optionalEnvString,
   STRIPE_WEBHOOK_SECRET: optionalEnvString,
 });
+
+const parsed = EnvSchema.safeParse(process.env);
+
+if (!parsed.success) {
+  const formatted = parsed.error.issues
+    .map((issue) => `${issue.path.join(".") || "env"}: ${issue.message}`)
+    .join("\n");
+  throw new Error(`Invalid environment configuration:\n${formatted}`);
+}
+
+export const env = parsed.data;
+export type Env = z.infer<typeof EnvSchema>;
