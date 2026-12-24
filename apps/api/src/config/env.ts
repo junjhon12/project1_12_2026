@@ -1,6 +1,12 @@
 import "dotenv/config";
 import { z } from "zod";
 
+const optionalEnvString = z.preprocess(
+  (value: unknown) =>
+    typeof value === "string" && value.trim() === "" ? undefined : value,
+  z.string().trim().min(1).optional()
+);
+
 const EnvSchema = z.object({
   NODE_ENV: z
     .enum(["development", "test", "production"])
@@ -15,18 +21,6 @@ const EnvSchema = z.object({
     .string()
     .min(16, "JWT_SECRET must be at least 16 characters long"),
   JWT_EXPIRES_IN: z.string().min(1).default("7d"),
-  STRIPE_SECRET_KEY: z.string().min(1).optional(),
-  STRIPE_WEBHOOK_SECRET: z.string().min(1).optional(),
+  STRIPE_SECRET_KEY: optionalEnvString,
+  STRIPE_WEBHOOK_SECRET: optionalEnvString,
 });
-
-const parsed = EnvSchema.safeParse(process.env);
-
-if (!parsed.success) {
-  const formatted = parsed.error.issues
-    .map((issue) => `${issue.path.join(".") || "env"}: ${issue.message}`)
-    .join("\n");
-  throw new Error(`Invalid environment configuration:\n${formatted}`);
-}
-
-export const env = parsed.data;
-export type Env = z.infer<typeof EnvSchema>;
