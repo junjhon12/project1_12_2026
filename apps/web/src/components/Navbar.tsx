@@ -32,24 +32,27 @@ export function Navbar() {
           >
             Paldea &amp; Kanto Provisions
           </Link>
-          <nav aria-label="Primary" className="flex items-center gap-4 text-sm font-medium">
-            <Link href="/" className="text-stone-700 hover:text-emerald-800">
-              Catalog
-            </Link>
-            <Link href="/cart" className="text-stone-700 hover:text-emerald-800">
-              Cart ({cartCount})
-            </Link>
-            <Link href="/orders" className="text-stone-700 hover:text-emerald-800">
-              Orders
-            </Link>
-            {(user?.role === "ADMIN" || user?.role === "MEMBER") && (
-              <Link
-                href="/dashboard"
-                className="rounded bg-emerald-50 px-2.5 py-1 text-emerald-900 hover:bg-emerald-100"
-              >
-                Dashboard
-              </Link>
-            )}
+          <nav
+  aria-label="Primary"
+  className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium"
+>
+  <Link href="/" className="whitespace-nowrap py-2 text-stone-700 hover:text-emerald-800">
+    Catalog
+  </Link>
+  <Link href="/cart" className="whitespace-nowrap py-2 text-stone-700 hover:text-emerald-800">
+    Cart ({cartCount})
+  </Link>
+  <Link href="/orders" className="whitespace-nowrap py-2 text-stone-700 hover:text-emerald-800">
+    Orders
+  </Link>
+  {(user?.role === "ADMIN" || user?.role === "MEMBER") && (
+    <Link
+      href="/dashboard"
+      className="whitespace-nowrap rounded bg-emerald-50 px-2.5 py-2 text-emerald-900 hover:bg-emerald-100"
+    >
+      Dashboard
+    </Link>
+  )}
           </nav>
         </div>
 

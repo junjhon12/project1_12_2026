@@ -58,13 +58,16 @@ export function CatalogClient({
   }
 
   return (
-    <section aria-label="Marketplace catalog" className="space-y-6">
+    <section aria-label="Marketplace catalog" className="space-y-5 sm:space-y-6">
       <form
         onSubmit={handleSearchSubmit}
-        className="grid grid-cols-1 gap-3 rounded-xl border border-stone-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5"
+        className="grid grid-cols-1 gap-3 rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-6"
       >
-        <div className="lg:col-span-2">
-          <label htmlFor="catalog-q" className="block text-xs font-semibold text-stone-700">
+        <div className="sm:col-span-2 lg:col-span-2">
+          <label
+            htmlFor="catalog-q"
+            className="block text-xs font-semibold text-stone-700"
+          >
             Search cuts, Pokémon, or vendors
           </label>
           <div className="mt-1 flex gap-2">
@@ -74,11 +77,11 @@ export function CatalogClient({
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="e.g., Moomoo, Veluza, Slowpoke"
-              className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+              className="min-h-[44px] w-full rounded-lg border border-stone-300 px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:text-sm"
             />
             <button
               type="submit"
-              className="rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900"
+              className="min-h-[44px] shrink-0 rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
             >
               Search
             </button>
@@ -86,14 +89,17 @@ export function CatalogClient({
         </div>
 
         <div>
-          <label htmlFor="catalog-category" className="block text-xs font-semibold text-stone-700">
+          <label
+            htmlFor="catalog-category"
+            className="block text-xs font-semibold text-stone-700"
+          >
             Category
           </label>
           <select
             id="catalog-category"
             value={currentCategory}
             onChange={(e) => updateQuery({ category: e.target.value })}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            className="mt-1 min-h-[44px] w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:text-sm"
           >
             <option value="">All categories</option>
             {ProductCategorySchema.options.map((cat) => (
@@ -105,14 +111,17 @@ export function CatalogClient({
         </div>
 
         <div>
-          <label htmlFor="catalog-sourcing" className="block text-xs font-semibold text-stone-700">
+          <label
+            htmlFor="catalog-sourcing"
+            className="block text-xs font-semibold text-stone-700"
+          >
             Sourcing
           </label>
           <select
             id="catalog-sourcing"
             value={currentSourcing}
             onChange={(e) => updateQuery({ sourcingType: e.target.value })}
-            className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 text-sm"
+            className="mt-1 min-h-[44px] w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:text-sm"
           >
             <option value="">All sourcing</option>
             {SourcingTypeSchema.options.map((src) => (
@@ -124,39 +133,49 @@ export function CatalogClient({
         </div>
 
         <div>
-          <label htmlFor="catalog-sort" className="block text-xs font-semibold text-stone-700">
-            Sort &amp; Vendor
+          <label
+            htmlFor="catalog-vendor"
+            className="block text-xs font-semibold text-stone-700"
+          >
+            Vendor
           </label>
-          <div className="mt-1 flex gap-2">
-            <select
-              aria-label="Vendor filter"
-              value={currentVendor}
-              onChange={(e) => updateQuery({ vendorSlug: e.target.value })}
-              className="w-1/2 rounded-lg border border-stone-300 px-2 py-2 text-sm"
-            >
-              <option value="">All vendors</option>
-              {vendors.map((v) => (
-                <option key={v.id} value={v.slug}>
-                  {v.region}
-                </option>
-              ))}
-            </select>
-            <select
-              aria-label="Sort products"
-              value={currentSort}
-              onChange={(e) => updateQuery({ sort: e.target.value })}
-              className="w-1/2 rounded-lg border border-stone-300 px-2 py-2 text-sm"
-            >
-              <option value="newest">Newest</option>
-              <option value="expiring_soon">Expiring soon</option>
-              <option value="price_asc">Price: Low–High</option>
-              <option value="price_desc">Price: High–Low</option>
-            </select>
-          </div>
+          <select
+            id="catalog-vendor"
+            value={currentVendor}
+            onChange={(e) => updateQuery({ vendorSlug: e.target.value })}
+            className="mt-1 min-h-[44px] w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:text-sm"
+          >
+            <option value="">All vendors</option>
+            {vendors.map((v) => (
+              <option key={v.id} value={v.slug}>
+                {v.region}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label
+            htmlFor="catalog-sort"
+            className="block text-xs font-semibold text-stone-700"
+          >
+            Sort
+          </label>
+          <select
+            id="catalog-sort"
+            value={currentSort}
+            onChange={(e) => updateQuery({ sort: e.target.value })}
+            className="mt-1 min-h-[44px] w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:text-sm"
+          >
+            <option value="newest">Newest</option>
+            <option value="expiring_soon">Expiring soon</option>
+            <option value="price_asc">Price: Low–High</option>
+            <option value="price_desc">Price: High–Low</option>
+          </select>
         </div>
       </form>
 
-      <div className="flex items-center justify-between text-sm text-stone-600">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-stone-600">
         <p>{totalCount} active lots available (expired lots auto-excluded)</p>
         {(currentCategory || currentSourcing || currentVendor || searchInput) && (
           <button
@@ -165,7 +184,7 @@ export function CatalogClient({
               setSearchInput("");
               router.push("/");
             }}
-            className="font-medium text-emerald-800 underline"
+            className="min-h-[44px] px-2 font-medium text-emerald-800 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
           >
             Reset filters
           </button>
@@ -177,7 +196,7 @@ export function CatalogClient({
           No active provisions match these filters.
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {initialProducts.map((product) => {
             const primaryLot = product.lots[0];
             const isAdded = primaryLot && addedLotId === primaryLot.id;
@@ -188,36 +207,42 @@ export function CatalogClient({
                 className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-900">
-                      {SOURCING_LABELS[product.sourcingType] ?? product.sourcingType}
+                      {SOURCING_LABELS[product.sourcingType] ??
+                        product.sourcingType}
                     </span>
-                    <span className="text-xs font-medium text-stone-500">
+                    <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-600">
                       {product.category}
                     </span>
                   </div>
 
                   <div className="my-3 flex items-center gap-3">
-                    <img
-                      src={product.pokemon.artworkUrl}
-                      alt={product.pokemon.displayName}
-                      className="h-16 w-16 rounded-lg bg-stone-100 object-contain p-1"
-                    />
-                    <div>
-                      <h2 className="text-base font-bold text-stone-900">
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-stone-100 p-1.5">
+                      <img
+                        src={product.pokemon.artworkUrl}
+                        alt={product.pokemon.displayName}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h2 className="text-base font-bold leading-snug text-stone-900">
                         {product.name}
                       </h2>
                       <p className="text-xs text-stone-600">
-                        {product.vendor.name} · Source: {product.pokemon.displayName}
+                        {product.vendor.name} · Source:{" "}
+                        {product.pokemon.displayName}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-sm text-stone-700">{product.description}</p>
+                  <p className="text-sm leading-relaxed text-stone-700">
+                    {product.description}
+                  </p>
                 </div>
 
                 <div className="mt-4 border-t border-stone-100 pt-3">
-                  <div className="flex items-baseline justify-between">
+                  <div className="flex items-baseline justify-between gap-2">
                     <p className="text-base font-bold text-stone-900">
                       {formatCents(product.priceCents)}{" "}
                       <span className="text-xs font-normal text-stone-500">
@@ -230,7 +255,7 @@ export function CatalogClient({
                   </div>
 
                   {primaryLot ? (
-                    <div className="mt-3 flex items-center justify-between gap-2">
+                    <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                       <span className="text-xs text-stone-500">
                         Lot {primaryLot.lotCode} · Exp{" "}
                         {new Date(primaryLot.expiresAt).toLocaleDateString()}
@@ -253,7 +278,7 @@ export function CatalogClient({
                           });
                           setAddedLotId(primaryLot.id);
                         }}
-                        className="rounded-lg bg-emerald-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-900"
+                        className="min-h-[44px] w-full rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 sm:min-h-[36px] sm:w-auto sm:px-3 sm:py-1.5 sm:text-xs"
                       >
                         {isAdded ? "Added ✓" : "Add to Cart"}
                       </button>
