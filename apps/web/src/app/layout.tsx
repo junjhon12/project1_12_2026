@@ -15,11 +15,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <body className="min-h-screen bg-stone-50 text-stone-900 antialiased">
         <SessionProvider>
           <ColdStartBanner />
           <Navbar />
-          <main className="mx-auto min-h-[calc(100vh-4rem)] max-w-6xl px-4 py-6">
+          <main className="mx-auto min-h-[calc(100vh-4rem)] max-w-6xl px-4 py-5 sm:px-6 sm:py-8">
             {children}
           </main>
         </SessionProvider>

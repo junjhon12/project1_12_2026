@@ -7,7 +7,15 @@ const config: Config = {
     "./src/lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        brand: {
+          ink: "#1c1917",
+          paper: "#fafaf9",
+          accent: "#14532d",
+        },
+      },
+    },
   },
   plugins: [],
 };
