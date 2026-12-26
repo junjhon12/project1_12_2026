@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { ColdStartBanner } from "@/components/ColdStartBanner";
 import { Navbar } from "@/components/Navbar";
 import { SessionProvider } from "@/components/SessionProvider";
+// @ts-ignore - Next.js handles CSS imports through its bundler.
 import "./globals.css";
 
 export const metadata: Metadata = {
