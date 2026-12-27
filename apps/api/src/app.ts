@@ -13,31 +13,55 @@ import { prisma } from "./lib/prisma.js";
 import { sendError, sendSuccess } from "./lib/response.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
-import { handleStripeWebhookEvent } from "./modules/orders/orders.service.js";
 import { ordersRouter } from "./modules/orders/orders.routes.js";
+import { handleStripeWebhookEvent } from "./modules/orders/orders.service.js";
 import { productsRouter } from "./modules/products/products.routes.js";
 import { vendorsRouter } from "./modules/vendors/vendors.routes.js";
+
+function createLimiter(windowMs: number, limit: number, message: string) {
+  return rateLimit({
+    windowMs,
+    limit,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    handler: (_req, res) => {
+      sendError(res, 429, "RATE_LIMITED", message);
+    },
+  });
+}
 
 export function createApp(): Express {
   const app = express();
 
-  const allowedOrigins = env.CORS_ORIGIN.split(",")
-    .map((origin) => origin.trim())
-    .filter(Boolean);
+  app.set("trust proxy", 1);
 
-  app.use(helmet());
+  const allowedOrigins = new Set(
+    env.CORS_ORIGIN.split(",")
+      .map((origin) => origin.trim())
+      .filter(Boolean)
+  );
+
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: "cross-origin" },
+    })
+  );
+
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) {
+        if (!origin || allowedOrigins.has(origin)) {
           callback(null, true);
           return;
         }
-        callback(null, false);
+        callback(new Error("Origin not allowed by CORS"));
       },
       credentials: true,
+      methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+      allowedHeaders: ["Content-Type", "Authorization", "X-Request-Id"],
     })
   );
+
   app.use(pinoHttp({ logger }));
   app.use(cookieParser());
 
@@ -49,32 +73,43 @@ export function createApp(): Express {
       const signatureHeader = req.headers["stripe-signature"];
       const signature =
         typeof signatureHeader === "string" ? signatureHeader : undefined;
-      const rawBody = Buffer.isBuffer(req.body)
-        ? req.body
-        : Buffer.from(JSON.stringify(req.body ?? ""));
-      const result = await handleStripeWebhookEvent(rawBody, signature);
+
+      if (!Buffer.isBuffer(req.body)) {
+        sendError(
+          res,
+          400,
+          "VALIDATION_ERROR",
+          "Raw request body is required for Stripe signature verification"
+        );
+        return;
+      }
+
+      const result = await handleStripeWebhookEvent(req.body, signature);
       sendSuccess(res, result);
     })
   );
 
   app.use(express.json({ limit: "1mb" }));
 
-  const apiLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000,
-    limit: 200,
-    standardHeaders: "draft-7",
-    legacyHeaders: false,
-    handler: (_req, res) => {
-      sendError(
-        res,
-        429,
-        "RATE_LIMITED",
-        "Too many requests, please try again later"
-      );
-    },
-  });
+  const apiLimiter = createLimiter(
+    15 * 60 * 1000,
+    200,
+    "Too many requests, please try again later"
+  );
+  const authLimiter = createLimiter(
+    15 * 60 * 1000,
+    25,
+    "Too many authentication attempts, please try again later"
+  );
+  const checkoutLimiter = createLimiter(
+    60 * 1000,
+    20,
+    "Too many checkout requests, please try again shortly"
+  );
 
   app.use("/api", apiLimiter);
+  app.use("/api/v1/auth", authLimiter);
+  app.use("/api/v1/orders/checkout", checkoutLimiter);
 
   app.get("/api-docs.json", (_req, res) => {
     res.json(openApiSpec);
