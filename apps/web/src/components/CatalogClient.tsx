@@ -174,7 +174,133 @@ export function CatalogClient({
           </select>
         </div>
       </form>
+      {/* Active filter summary & removable chips */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-stone-600">
+          <p className="tabular-nums">
+            <span className="font-semibold text-stone-900">{totalCount}</span>{" "}
+            active {totalCount === 1 ? "lot" : "lots"} available
+            <span className="hidden sm:inline">
+              {" "}
+              (expired lots auto-excluded)
+            </span>
+          </p>
 
+          {(currentCategory ||
+            currentSourcing ||
+            currentVendor ||
+            searchInput ||
+            (currentSort && currentSort !== "newest")) && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchInput("");
+                router.push("/");
+              }}
+              className="min-h-[40px] rounded-lg px-2.5 text-sm font-medium text-emerald-800 underline hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:min-h-[32px] sm:text-xs"
+            >
+              Reset all
+            </button>
+          )}
+        </div>
+
+        {(currentCategory ||
+          currentSourcing ||
+          currentVendor ||
+          searchParams.get("q") ||
+          (currentSort && currentSort !== "newest")) && (
+          <div
+            aria-label="Active filters"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {searchParams.get("q") && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchInput("");
+                  updateQuery({ q: "" });
+                }}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+              >
+                <span>Search: &ldquo;{searchParams.get("q")}&rdquo;</span>
+                <span aria-hidden="true" className="text-emerald-700">
+                  ×
+                </span>
+                <span className="sr-only">Remove search filter</span>
+              </button>
+            )}
+
+            {currentCategory && (
+              <button
+                type="button"
+                onClick={() => updateQuery({ category: "" })}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+              >
+                <span>Category: {currentCategory}</span>
+                <span aria-hidden="true" className="text-emerald-700">
+                  ×
+                </span>
+                <span className="sr-only">Remove category filter</span>
+              </button>
+            )}
+
+            {currentSourcing && (
+              <button
+                type="button"
+                onClick={() => updateQuery({ sourcingType: "" })}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+              >
+                <span>
+                  Sourcing: {SOURCING_LABELS[currentSourcing] ?? currentSourcing}
+                </span>
+                <span aria-hidden="true" className="text-emerald-700">
+                  ×
+                </span>
+                <span className="sr-only">Remove sourcing filter</span>
+              </button>
+            )}
+
+            {currentVendor && (
+              <button
+                type="button"
+                onClick={() => updateQuery({ vendorSlug: "" })}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+              >
+                <span>
+                  Vendor:{" "}
+                  {vendors.find((v) => v.slug === currentVendor)?.region ??
+                    currentVendor}
+                </span>
+                <span aria-hidden="true" className="text-emerald-700">
+                  ×
+                </span>
+                <span className="sr-only">Remove vendor filter</span>
+              </button>
+            )}
+
+            {currentSort && currentSort !== "newest" && (
+              <button
+                type="button"
+                onClick={() => updateQuery({ sort: "" })}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-stone-200 bg-stone-100 px-3 py-1 text-xs font-medium text-stone-800 hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+              >
+                <span>
+                  Sort:{" "}
+                  {currentSort === "expiring_soon"
+                    ? "Expiring soon"
+                    : currentSort === "price_asc"
+                      ? "Price: Low–High"
+                      : "Price: High–Low"}
+                </span>
+                <span aria-hidden="true" className="text-stone-500">
+                  ×
+                </span>
+                <span className="sr-only">Reset sort order</span>
+              </button>
+            )}
+          </div>
+        )}
+      </div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-stone-600">
         <p>{totalCount} active lots available (expired lots auto-excluded)</p>
         {(currentCategory || currentSourcing || currentVendor || searchInput) && (
