@@ -6,9 +6,14 @@ on:
   push:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         shell: bash
@@ -32,7 +37,7 @@ jobs:
       - name: Generate Prisma client
         run: npm run prisma:generate --workspace=apps/api
         env:
-          DATABASE_URL: postgresql://provisions:provisions_dev_password@localhost:5432/pokemon_provisions
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/pokemon_provisions_ci
 
       - name: Typecheck all workspaces
         run: npm run typecheck
