@@ -6,7 +6,7 @@ import {
   SourcingTypeSchema,
 } from "@provisions/shared";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { PublicProduct, PublicVendor } from "@/lib/types";
 import { useSession } from "./SessionProvider";
 
@@ -22,6 +22,12 @@ const SOURCING_LABELS: Record<string, string> = {
   RARE_CUT: "Rare Cut",
 };
 
+const SORT_LABELS: Record<string, string> = {
+  expiring_soon: "Expiring soon",
+  price_asc: "Price: Low–High",
+  price_desc: "Price: High–Low",
+};
+
 export function CatalogClient({
   initialProducts,
   vendors,
@@ -31,13 +37,26 @@ export function CatalogClient({
   const searchParams = useSearchParams();
   const { addToCart } = useSession();
 
-  const [searchInput, setSearchInput] = useState(searchParams.get("q") ?? "");
-  const [addedLotId, setAddedLotId] = useState<string | null>(null);
-
+  const currentQuery = searchParams.get("q") ?? "";
   const currentCategory = searchParams.get("category") ?? "";
   const currentSourcing = searchParams.get("sourcingType") ?? "";
   const currentVendor = searchParams.get("vendorSlug") ?? "";
   const currentSort = searchParams.get("sort") ?? "newest";
+
+  const [searchInput, setSearchInput] = useState(currentQuery);
+  const [addedLotId, setAddedLotId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setSearchInput(currentQuery);
+  }, [currentQuery]);
+
+  const hasActiveFilters = Boolean(
+    currentQuery ||
+      currentCategory ||
+      currentSourcing ||
+      currentVendor ||
+      (currentSort && currentSort !== "newest")
+  );
 
   function updateQuery(updates: Record<string, string>) {
     const params = new URLSearchParams(searchParams.toString());
@@ -174,6 +193,7 @@ export function CatalogClient({
           </select>
         </div>
       </form>
+
       {/* Active filter summary & removable chips */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-stone-600">
@@ -186,11 +206,7 @@ export function CatalogClient({
             </span>
           </p>
 
-          {(currentCategory ||
-            currentSourcing ||
-            currentVendor ||
-            searchInput ||
-            (currentSort && currentSort !== "newest")) && (
+          {hasActiveFilters && (
             <button
               type="button"
               onClick={() => {
@@ -204,16 +220,12 @@ export function CatalogClient({
           )}
         </div>
 
-        {(currentCategory ||
-          currentSourcing ||
-          currentVendor ||
-          searchParams.get("q") ||
-          (currentSort && currentSort !== "newest")) && (
+        {hasActiveFilters && (
           <div
             aria-label="Active filters"
             className="flex flex-wrap items-center gap-2"
           >
-            {searchParams.get("q") && (
+            {currentQuery && (
               <button
                 type="button"
                 onClick={() => {
@@ -222,7 +234,7 @@ export function CatalogClient({
                 }}
                 className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
               >
-                <span>Search: &ldquo;{searchParams.get("q")}&rdquo;</span>
+                <span>Search: &ldquo;{currentQuery}&rdquo;</span>
                 <span aria-hidden="true" className="text-emerald-700">
                   ×
                 </span>
@@ -284,14 +296,7 @@ export function CatalogClient({
                 onClick={() => updateQuery({ sort: "" })}
                 className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-stone-200 bg-stone-100 px-3 py-1 text-xs font-medium text-stone-800 hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
               >
-                <span>
-                  Sort:{" "}
-                  {currentSort === "expiring_soon"
-                    ? "Expiring soon"
-                    : currentSort === "price_asc"
-                      ? "Price: Low–High"
-                      : "Price: High–Low"}
-                </span>
+                <span>Sort: {SORT_LABELS[currentSort] ?? currentSort}</span>
                 <span aria-hidden="true" className="text-stone-500">
                   ×
                 </span>
@@ -299,21 +304,6 @@ export function CatalogClient({
               </button>
             )}
           </div>
-        )}
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-stone-600">
-        <p>{totalCount} active lots available (expired lots auto-excluded)</p>
-        {(currentCategory || currentSourcing || currentVendor || searchInput) && (
-          <button
-            type="button"
-            onClick={() => {
-              setSearchInput("");
-              router.push("/");
-            }}
-            className="min-h-[44px] px-2 font-medium text-emerald-800 underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
-          >
-            Reset filters
-          </button>
         )}
       </div>
 
@@ -369,20 +359,20 @@ export function CatalogClient({
 
                 <div className="mt-4 border-t border-stone-100 pt-3">
                   <div className="flex items-baseline justify-between gap-2">
-                    <p className="text-base font-bold text-stone-900">
+                    <p className="text-base font-bold tabular-nums text-stone-900">
                       {formatCents(product.priceCents)}{" "}
                       <span className="text-xs font-normal text-stone-500">
                         {product.unitLabel}
                       </span>
                     </p>
-                    <p className="text-xs font-medium text-stone-600">
+                    <p className="text-xs font-medium tabular-nums text-stone-600">
                       {product.totalAvailableStock} in stock
                     </p>
                   </div>
 
                   {primaryLot ? (
                     <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                      <span className="text-xs text-stone-500">
+                      <span className="text-xs tabular-nums text-stone-500">
                         Lot {primaryLot.lotCode} · Exp{" "}
                         {new Date(primaryLot.expiresAt).toLocaleDateString()}
                       </span>
