@@ -69,7 +69,7 @@ sequenceDiagram
 ```
 
 ## Proof Files & Docs
-* Concurrency & Webhook Idempotency: `apps/api/src/modules/orders/orders.integration.test.ts`[cite: 11]
-* Architecture & RBAC Matrix: `docs/ARCHITECTURE.md`[cite: 11, 12]
-* API Conventions & Envelopes: `docs/API_CONVENTIONS.md`[cite: 11, 12]
-* Deployment & Free-Tier Ops: `docs/DEPLOY.md` (note: Render free instances may cold-start on first request)[cite: 11, 12, 14]
+* Concurrency & Webhook Idempotency: `apps/api/src/modules/orders/orders.integration.test.ts`
+* Architecture & RBAC Matrix: `docs/ARCHITECTURE.md`
+* API Conventions & Envelopes: `docs/API_CONVENTIONS.md`
+* Deployment & Free-Tier Ops: `docs/DEPLOY.md` (note: Render free instances may cold-start on first request)
