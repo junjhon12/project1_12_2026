@@ -1,15 +1,37 @@
-# Paldea & Kanto Provisions (`project1_12_2026`)
+## Checkout & Webhook Sequence
 
-Multi-Vendor Pokémon Provisions & By-Products Marketplace built with a feature-sliced TypeScript monorepo (`apps/web`, `apps/api`, `packages/shared`), PostgreSQL + Prisma, Zod, Stripe (Test Mode), and cached PokéAPI v2 metadata[cite: 7].
+```mermaid
+sequenceDiagram
+    autonumber
+    participant Client as Next.js Web
+    participant API as Express API
+    participant DB as PostgreSQL (Prisma)
+    participant Stripe as Stripe Checkout / Webhooks
 
-## Quick Start (Local)
-1. Start Postgres: `npm run db:up`
-2. Apply migrations & seed: `npm run prisma:migrate --workspace=apps/api` then `npm run prisma:seed --workspace=apps/api`
-3. Build shared types & typecheck: `npm run build --workspace=packages/shared` then `npm run typecheck`
-4. Run API & Web: `npm run dev:api` and `npm run dev:web`
+    Client->>API: POST /api/v1/orders/checkout (Bearer JWT, X-Request-Id)
+    API->>DB: $transaction: conditional updateMany (stock >= qty, expiresAt > now)
+    alt Stock available
+        DB-->>API: Order (PENDING) + decremented PerishableLot
+        API->>Stripe: Create Checkout Session (metadata.orderId)
+        API-->>Client: 201 Created + X-Request-Id
+    else Contention / Expired
+        DB-->>API: 0 rows updated
+        API-->>Client: 409 Conflict + X-Request-Id
+    end
 
-## Docs & Review Workflow
-- Architecture & RBAC matrix: `docs/ARCHITECTURE.md`[cite: 7]
-- API conventions & envelopes: `docs/API_CONVENTIONS.md`[cite: 7]
-- Free-tier deployment (Neon + Render + Vercel): `docs/DEPLOY.md`[cite: 7]
-- Safe review bundle: `npm run pack:review` (outputs to git-ignored `ai-upload/`)[cite: 7]
+    Stripe->>API: POST /api/v1/orders/webhooks/stripe (raw body + Stripe-Signature)
+    API->>API: Verify HMAC signature & check STRIPE_WEBHOOK_SECRET
+    API->>DB: $transaction: upsert/check StripeWebhookEvent.id
+    alt First delivery
+        DB-->>API: Mark Order PAID
+        API-->>Stripe: 200 { received: true, duplicate: false }
+    else Replayed event
+        DB-->>API: Skip duplicate mutation
+        API-->>Stripe: 200 { received: true, duplicate: true }
+    end
+```
+
+## Testing Scripts
+* **Unit tests (no DB required):** `npm test` (excludes `*.integration.test.ts` once split in `apps/api/package.json`)
+* **Postgres integration tests:** `npm run test:integration --workspace=apps/api`
+* **Review bundle:** `npm run pack:review` (writes to git-ignored `ai-upload/`)
