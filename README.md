@@ -7,7 +7,7 @@ Multi-vendor Pokémon provisions & butcher marketplace built as a feature-sliced
 * **Status:** Active work-in-progress — core vertical slice deployed on a free-tier stack; CI integration hardening in flight.
 
 ## Demo Walkthrough
-[![Paldea & Kanto Provisions Walkthrough](E:\project1_12_2026\Showcase.mp4)](E:\project1_12_2026\Showcase.mp4)
+[![Paldea & Kanto Provisions Walkthrough](Showcase-ezgif.com-video-to-gif-converter.mp4)](Showcase-ezgif.com-video-to-gif-converter.mp4)
 
 ## Engineering Highlights
 * **Multi-Tenant Isolation & RBAC:** Queries scoped by `vendorId` across `ADMIN`, `MEMBER`, and `CUSTOMER` roles, plus one-click Guest Demo logins for fast permission reviews.
