@@ -15,9 +15,10 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "prisma db seed",
     "clean": "rm -rf dist",
-    "test": "vitest run",
+    "test": "vitest run --exclude '**/*.integration.test.ts'",
     "test:api": "npm run test --workspace=apps/api",
-    "test:shared": "npm run test --workspace=packages/shared"
+    "test:shared": "npm run test --workspace=packages/shared",
+    "test:integration": "vitest run src/**/*.integration.test.ts"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
