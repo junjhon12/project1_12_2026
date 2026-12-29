@@ -84,8 +84,13 @@ export const errorHandler: ErrorRequestHandler = (
   }
 
   logger.error(
-    { err, method: req.method, path: req.path },
-    "Unhandled server error"
-  );
+  {
+    err,
+    requestId: res.locals.requestId,
+    method: req.method,
+    path: req.originalUrl,
+  },
+  "Unhandled request error"
+);
   sendError(res, 500, "INTERNAL_ERROR", "An unexpected error occurred");
 };

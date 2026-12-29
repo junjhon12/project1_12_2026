@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Express } from "express";
@@ -12,6 +13,7 @@ import { logger } from "./lib/logger.js";
 import { prisma } from "./lib/prisma.js";
 import { sendError, sendSuccess } from "./lib/response.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
+import { attachRequestId } from "./middleware/requestId.js";
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { ordersRouter } from "./modules/orders/orders.routes.js";
 import { handleStripeWebhookEvent } from "./modules/orders/orders.service.js";
@@ -62,7 +64,29 @@ export function createApp(): Express {
     })
   );
 
-  app.use(pinoHttp({ logger }));
+  app.use(attachRequestId);
+  app.use(
+    pinoHttp({
+      logger,
+      genReqId: (req, res) => {
+        const existing = res.locals.requestId;
+        if (typeof existing === "string" && existing.length > 0) {
+          return existing;
+        }
+        const header = req.headers["x-request-id"];
+        return typeof header === "string" && header.length > 0
+          ? header
+          : randomUUID();
+      },
+      customProps: (req, res) => {
+        const requestId =
+          typeof res.locals.requestId === "string" && res.locals.requestId.length > 0
+            ? res.locals.requestId
+            : req.headers["x-request-id"];
+        return { requestId };
+      },
+    })
+  );
   app.use(cookieParser());
 
   // Stripe webhook requires raw body bytes for signature verification before express.json().
