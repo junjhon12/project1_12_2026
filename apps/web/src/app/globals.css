@@ -3,8 +3,58 @@
 @tailwind utilities;
 
 @layer base {
-  html,
   body {
-    @apply bg-stone-50 text-stone-900 antialiased;
+    background-color: #f4efe1;
+    background-image: radial-gradient(rgba(24, 32, 38, 0.08) 1px, transparent 0);
+    background-size: 16px 16px;
+    color: #182026;
+  }
+}
+
+.ds-frame {
+  border: 2px solid #182026;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 #182026;
+}
+
+.ds-well {
+  border: 2px solid #2b3440;
+  border-radius: 4px;
+  box-shadow: inset 2px 2px 0 rgba(24, 32, 38, 0.14);
+}
+
+.ds-btn {
+  border: 2px solid #182026;
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 #182026;
+  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+
+.ds-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #182026;
+}
+
+.ds-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 #182026;
+}
+
+.font-ds-pixel {
+  font-family: var(--font-ds-pixel), monospace;
+}
+
+.font-ds-mono {
+  font-family: var(--font-ds-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-btn {
+    transition: none;
+  }
+  .ds-btn:hover:not(:disabled),
+  .ds-btn:active:not(:disabled) {
+    transform: none;
   }
 }

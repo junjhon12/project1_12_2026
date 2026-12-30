@@ -44,17 +44,19 @@ export function ColdStartBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="border-b border-amber-300 bg-amber-50 px-4 py-2.5 text-sm text-amber-950"
+      className="border-b-2 border-[#182026] bg-[#f6d88a] px-4 py-2 text-xs text-[#182026]"
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-        <p>
-          <strong>Free-tier API notice:</strong> The Render backend may take up to
-          ~1 minute to wake from sleep on first request.
+        <p className="leading-snug">
+          <span className="font-ds-pixel mr-2 inline-block rounded-[3px] bg-[#2b3440] px-1.5 py-0.5 text-[9px] text-[#fffdf7]">
+            SYS
+          </span>
+          <strong>Render free-tier wake:</strong> API may take ~60s on first request.
         </p>
         <button
           type="button"
           onClick={() => setDismissed(true)}
-          className="shrink-0 rounded border border-amber-400 px-2.5 py-1 text-xs font-medium hover:bg-amber-100"
+          className="ds-btn shrink-0 bg-[#fffdf7] px-2.5 py-1 text-xs font-bold text-[#182026]"
         >
           Dismiss
         </button>

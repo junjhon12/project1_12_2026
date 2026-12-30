@@ -80,12 +80,12 @@ export function CatalogClient({
     <section aria-label="Marketplace catalog" className="space-y-5 sm:space-y-6">
       <form
         onSubmit={handleSearchSubmit}
-        className="grid grid-cols-1 gap-3 rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-6"
+        className="ds-frame grid grid-cols-1 gap-3 bg-[#fffdf7] p-4 sm:grid-cols-2 lg:grid-cols-6"
       >
         <div className="sm:col-span-2 lg:col-span-2">
           <label
             htmlFor="catalog-q"
-            className="block text-xs font-semibold text-stone-700"
+            className="block font-ds-mono text-[11px] font-bold uppercase tracking-wider text-[#2b3440]"
           >
             Search cuts, Pokémon, or vendors
           </label>
@@ -96,11 +96,11 @@ export function CatalogClient({
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="e.g., Moomoo, Veluza, Slowpoke"
-              className="min-h-[44px] w-full rounded-lg border border-stone-300 px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:text-sm"
+              className="ds-well min-h-[44px] w-full bg-[#f8f4e8] px-3 py-2 text-base text-[#182026] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2f6f4e] sm:text-sm"
             />
             <button
               type="submit"
-              className="min-h-[44px] shrink-0 rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+              className="ds-btn min-h-[44px] shrink-0 bg-[#2f6f4e] px-4 py-2 text-sm font-bold text-white hover:bg-[#25593e]"
             >
               Search
             </button>
@@ -110,7 +110,7 @@ export function CatalogClient({
         <div>
           <label
             htmlFor="catalog-category"
-            className="block text-xs font-semibold text-stone-700"
+            className="block font-ds-mono text-[11px] font-bold uppercase tracking-wider text-[#2b3440]"
           >
             Category
           </label>
@@ -118,7 +118,7 @@ export function CatalogClient({
             id="catalog-category"
             value={currentCategory}
             onChange={(e) => updateQuery({ category: e.target.value })}
-            className="mt-1 min-h-[44px] w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:text-sm"
+            className="ds-well mt-1 min-h-[44px] w-full bg-[#f8f4e8] px-3 py-2 text-base text-[#182026] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2f6f4e] sm:text-sm"
           >
             <option value="">All categories</option>
             {ProductCategorySchema.options.map((cat) => (
@@ -132,7 +132,7 @@ export function CatalogClient({
         <div>
           <label
             htmlFor="catalog-sourcing"
-            className="block text-xs font-semibold text-stone-700"
+            className="block font-ds-mono text-[11px] font-bold uppercase tracking-wider text-[#2b3440]"
           >
             Sourcing
           </label>
@@ -140,7 +140,7 @@ export function CatalogClient({
             id="catalog-sourcing"
             value={currentSourcing}
             onChange={(e) => updateQuery({ sourcingType: e.target.value })}
-            className="mt-1 min-h-[44px] w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:text-sm"
+            className="ds-well mt-1 min-h-[44px] w-full bg-[#f8f4e8] px-3 py-2 text-base text-[#182026] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2f6f4e] sm:text-sm"
           >
             <option value="">All sourcing</option>
             {SourcingTypeSchema.options.map((src) => (
@@ -154,7 +154,7 @@ export function CatalogClient({
         <div>
           <label
             htmlFor="catalog-vendor"
-            className="block text-xs font-semibold text-stone-700"
+            className="block font-ds-mono text-[11px] font-bold uppercase tracking-wider text-[#2b3440]"
           >
             Vendor
           </label>
@@ -162,7 +162,7 @@ export function CatalogClient({
             id="catalog-vendor"
             value={currentVendor}
             onChange={(e) => updateQuery({ vendorSlug: e.target.value })}
-            className="mt-1 min-h-[44px] w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:text-sm"
+            className="ds-well mt-1 min-h-[44px] w-full bg-[#f8f4e8] px-3 py-2 text-base text-[#182026] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2f6f4e] sm:text-sm"
           >
             <option value="">All vendors</option>
             {vendors.map((v) => (
@@ -176,7 +176,7 @@ export function CatalogClient({
         <div>
           <label
             htmlFor="catalog-sort"
-            className="block text-xs font-semibold text-stone-700"
+            className="block font-ds-mono text-[11px] font-bold uppercase tracking-wider text-[#2b3440]"
           >
             Sort
           </label>
@@ -184,7 +184,7 @@ export function CatalogClient({
             id="catalog-sort"
             value={currentSort}
             onChange={(e) => updateQuery({ sort: e.target.value })}
-            className="mt-1 min-h-[44px] w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:text-sm"
+            className="ds-well mt-1 min-h-[44px] w-full bg-[#f8f4e8] px-3 py-2 text-base text-[#182026] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2f6f4e] sm:text-sm"
           >
             <option value="newest">Newest</option>
             <option value="expiring_soon">Expiring soon</option>
@@ -196,14 +196,11 @@ export function CatalogClient({
 
       {/* Active filter summary & removable chips */}
       <div className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-stone-600">
-          <p className="tabular-nums">
-            <span className="font-semibold text-stone-900">{totalCount}</span>{" "}
-            active {totalCount === 1 ? "lot" : "lots"} available
-            <span className="hidden sm:inline">
-              {" "}
-              (expired lots auto-excluded)
-            </span>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-[#475569]">
+          <p className="font-ds-mono text-xs sm:text-sm">
+            <span className="font-bold text-[#182026]">{totalCount}</span> active{" "}
+            {totalCount === 1 ? "lot" : "lots"} available
+            <span className="hidden sm:inline"> (expired lots auto-excluded)</span>
           </p>
 
           {hasActiveFilters && (
@@ -213,7 +210,7 @@ export function CatalogClient({
                 setSearchInput("");
                 router.push("/");
               }}
-              className="min-h-[40px] rounded-lg px-2.5 text-sm font-medium text-emerald-800 underline hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 sm:min-h-[32px] sm:text-xs"
+              className="ds-btn min-h-[40px] bg-[#fffdf7] px-3 text-sm font-bold text-[#2f6f4e] sm:min-h-[32px] sm:text-xs"
             >
               Reset all
             </button>
@@ -221,10 +218,7 @@ export function CatalogClient({
         </div>
 
         {hasActiveFilters && (
-          <div
-            aria-label="Active filters"
-            className="flex flex-wrap items-center gap-2"
-          >
+          <div aria-label="Active filters" className="flex flex-wrap items-center gap-2">
             {currentQuery && (
               <button
                 type="button"
@@ -232,12 +226,10 @@ export function CatalogClient({
                   setSearchInput("");
                   updateQuery({ q: "" });
                 }}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                className="ds-btn inline-flex min-h-[36px] items-center gap-1.5 bg-[#e6f4ec] px-3 py-1 text-xs font-bold text-[#184e35]"
               >
                 <span>Search: &ldquo;{currentQuery}&rdquo;</span>
-                <span aria-hidden="true" className="text-emerald-700">
-                  ×
-                </span>
+                <span aria-hidden="true">×</span>
                 <span className="sr-only">Remove search filter</span>
               </button>
             )}
@@ -246,12 +238,10 @@ export function CatalogClient({
               <button
                 type="button"
                 onClick={() => updateQuery({ category: "" })}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                className="ds-btn inline-flex min-h-[36px] items-center gap-1.5 bg-[#e6f4ec] px-3 py-1 text-xs font-bold text-[#184e35]"
               >
                 <span>Category: {currentCategory}</span>
-                <span aria-hidden="true" className="text-emerald-700">
-                  ×
-                </span>
+                <span aria-hidden="true">×</span>
                 <span className="sr-only">Remove category filter</span>
               </button>
             )}
@@ -260,14 +250,12 @@ export function CatalogClient({
               <button
                 type="button"
                 onClick={() => updateQuery({ sourcingType: "" })}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                className="ds-btn inline-flex min-h-[36px] items-center gap-1.5 bg-[#e6f4ec] px-3 py-1 text-xs font-bold text-[#184e35]"
               >
                 <span>
                   Sourcing: {SOURCING_LABELS[currentSourcing] ?? currentSourcing}
                 </span>
-                <span aria-hidden="true" className="text-emerald-700">
-                  ×
-                </span>
+                <span aria-hidden="true">×</span>
                 <span className="sr-only">Remove sourcing filter</span>
               </button>
             )}
@@ -276,16 +264,14 @@ export function CatalogClient({
               <button
                 type="button"
                 onClick={() => updateQuery({ vendorSlug: "" })}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                className="ds-btn inline-flex min-h-[36px] items-center gap-1.5 bg-[#e6f4ec] px-3 py-1 text-xs font-bold text-[#184e35]"
               >
                 <span>
                   Vendor:{" "}
                   {vendors.find((v) => v.slug === currentVendor)?.region ??
                     currentVendor}
                 </span>
-                <span aria-hidden="true" className="text-emerald-700">
-                  ×
-                </span>
+                <span aria-hidden="true">×</span>
                 <span className="sr-only">Remove vendor filter</span>
               </button>
             )}
@@ -294,12 +280,10 @@ export function CatalogClient({
               <button
                 type="button"
                 onClick={() => updateQuery({ sort: "" })}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-stone-200 bg-stone-100 px-3 py-1 text-xs font-medium text-stone-800 hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+                className="ds-btn inline-flex min-h-[36px] items-center gap-1.5 bg-[#efe9d8] px-3 py-1 text-xs font-bold text-[#182026]"
               >
                 <span>Sort: {SORT_LABELS[currentSort] ?? currentSort}</span>
-                <span aria-hidden="true" className="text-stone-500">
-                  ×
-                </span>
+                <span aria-hidden="true">×</span>
                 <span className="sr-only">Reset sort order</span>
               </button>
             )}
@@ -308,7 +292,7 @@ export function CatalogClient({
       </div>
 
       {initialProducts.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-stone-300 bg-white p-8 text-center text-stone-600">
+        <div className="ds-frame border-dashed bg-[#fffdf7] p-8 text-center text-sm text-[#475569]">
           No active provisions match these filters.
         </div>
       ) : (
@@ -320,21 +304,21 @@ export function CatalogClient({
             return (
               <article
                 key={product.id}
-                className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-4 shadow-sm"
+                className="ds-frame flex flex-col justify-between bg-[#fffdf7] p-4"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-900">
+                    <span className="rounded-[4px] border border-[#2f6f4e] bg-[#e6f4ec] px-2.5 py-0.5 font-ds-mono text-[11px] font-bold text-[#184e35]">
                       {SOURCING_LABELS[product.sourcingType] ??
                         product.sourcingType}
                     </span>
-                    <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-600">
+                    <span className="rounded-[4px] border border-[#2b3440] bg-[#ece4d0] px-2.5 py-0.5 font-ds-mono text-[11px] font-bold text-[#2b3440]">
                       {product.category}
                     </span>
                   </div>
 
                   <div className="my-3 flex items-center gap-3">
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-stone-100 p-1.5">
+                    <div className="ds-well flex h-20 w-20 shrink-0 items-center justify-center bg-[#e8f0ec] p-1.5">
                       <img
                         src={product.pokemon.artworkUrl}
                         alt={product.pokemon.displayName}
@@ -342,37 +326,41 @@ export function CatalogClient({
                       />
                     </div>
                     <div className="min-w-0">
-                      <h2 className="text-base font-bold leading-snug text-stone-900">
+                      <p className="font-ds-mono text-[10px] font-bold uppercase tracking-wider text-[#64748b]">
+                        #{String(product.pokemon.id).padStart(3, "0")} ·{" "}
+                        {product.vendor.region}
+                      </p>
+                      <h2 className="text-base font-extrabold leading-snug text-[#182026]">
                         {product.name}
                       </h2>
-                      <p className="text-xs text-stone-600">
+                      <p className="text-xs text-[#475569]">
                         {product.vendor.name} · Source:{" "}
                         {product.pokemon.displayName}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-stone-700">
+                  <p className="text-sm leading-relaxed text-[#334155]">
                     {product.description}
                   </p>
                 </div>
 
-                <div className="mt-4 border-t border-stone-100 pt-3">
+                <div className="mt-4 border-t-2 border-dashed border-[#cbd5e1] pt-3">
                   <div className="flex items-baseline justify-between gap-2">
-                    <p className="text-base font-bold tabular-nums text-stone-900">
+                    <p className="font-ds-mono text-base font-bold text-[#182026]">
                       {formatCents(product.priceCents)}{" "}
-                      <span className="text-xs font-normal text-stone-500">
+                      <span className="text-xs font-normal text-[#64748b]">
                         {product.unitLabel}
                       </span>
                     </p>
-                    <p className="text-xs font-medium tabular-nums text-stone-600">
+                    <p className="font-ds-mono text-xs font-semibold text-[#475569]">
                       {product.totalAvailableStock} in stock
                     </p>
                   </div>
 
                   {primaryLot ? (
                     <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                      <span className="text-xs tabular-nums text-stone-500">
+                      <span className="font-ds-mono text-[11px] text-[#64748b]">
                         Lot {primaryLot.lotCode} · Exp{" "}
                         {new Date(primaryLot.expiresAt).toLocaleDateString()}
                       </span>
@@ -394,13 +382,17 @@ export function CatalogClient({
                           });
                           setAddedLotId(primaryLot.id);
                         }}
-                        className="min-h-[44px] w-full rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 sm:min-h-[36px] sm:w-auto sm:px-3 sm:py-1.5 sm:text-xs"
+                        className={`ds-btn min-h-[44px] w-full px-4 py-2 text-sm font-bold sm:min-h-[36px] sm:w-auto sm:px-3 sm:py-1.5 sm:text-xs ${
+                          isAdded
+                            ? "bg-[#b7791f] text-white"
+                            : "bg-[#2f6f4e] text-white hover:bg-[#25593e]"
+                        }`}
                       >
                         {isAdded ? "Added ✓" : "Add to Cart"}
                       </button>
                     </div>
                   ) : (
-                    <p className="mt-3 text-xs font-medium text-amber-800">
+                    <p className="mt-3 font-ds-mono text-xs font-bold text-[#92400e]">
                       Currently sold out
                     </p>
                   )}
