@@ -44,6 +44,10 @@ jobs:
 
       - name: Run unit tests
         run: npm test
+        env:
+          NODE_ENV: test
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/pokemon_provisions_test
+          JWT_SECRET: ci-test-jwt-secret-min-32-chars-long
 
       - name: Build API and Web
         run: |
