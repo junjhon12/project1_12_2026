@@ -92,4 +92,4 @@ jobs:
         run: |
           npm run prisma:generate --workspace=apps/api
           npx --workspace=apps/api prisma migrate deploy
-          npx --workspace=apps/api vitest run src/modules/orders/orders.integration.test.ts
+          npm run test:integration --workspace=apps/api
